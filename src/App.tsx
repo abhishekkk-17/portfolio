@@ -9,10 +9,10 @@ import PointCloud from './components/PointCloud'
 import { SplitWords, BlurReveal, Parallax } from './components/motion'
 import { Section, Spot, CountUp, SlideText, Tilt, LinkedInIcon, GitHubIcon } from './components/ui'
 
-const nav = [['about', 'About'], ['education', 'Education'], ['experience', 'Internships'], ['naip', 'NAIP'], ['skills', 'Skills'], ['projects', 'Projects'], ['certifications', 'Certificates'], ['interests', 'Hobbies'], ['resume', 'Resume'], ['contact', 'Contact']]
-const topNav = [['about', 'About'], ['experience', 'Internships'], ['projects', 'Projects'], ['certifications', 'Certificates']]
+const nav = [['about', 'About'], ['projects', 'Projects'], ['experience', 'Internships'], ['skills', 'Skills'], ['education', 'Education'], ['naip', 'NAIP'], ['certifications', 'Certificates'], ['interests', 'Hobbies'], ['resume', 'Resume'], ['contact', 'Contact']]
+const topNav = [['about', 'About'], ['projects', 'Projects'], ['experience', 'Internships'], ['certifications', 'Certificates']]
 const certGroups = Array.from(certificates.reduce((m, c) => m.set(c.category, [...(m.get(c.category) ?? []), c]), new Map<string, Cert[]>()))
-const stats: [number, string][] = [[experience.length, 'software internships'], [naip.length, 'national immersion programmes'], [projects.length, 'projects built'], [certificates.length, 'certificates and achievements']]
+const stats: [number, string][] = [[experience.length, 'software internships'], [naip.length, 'national immersion programmes'], [projects.filter(p => !p.status).length, 'projects built'], [certificates.length, 'certificates and achievements']]
 const certAlt = (c: Cert) => (c.image?.includes('/temp/') ? `${c.title} (temporary preview)` : `${c.title} certificate`)
 const certImages = certificates.filter(c => c.image).map(c => ({ src: c.image as string, alt: certAlt(c) }))
 const fmt = () => new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date())
@@ -79,7 +79,7 @@ function Feature({ p, i }: { p: Project; i: number }) {
     <article className="group grid items-end gap-8 md:grid-cols-12 md:gap-12">
       <div className="relative overflow-hidden rounded-lg border border-white/10 bg-[#0c0c0c] md:col-span-7">
         <div className="relative aspect-[16/10] overflow-hidden">
-          <Parallax speed={0.05} className="h-full w-full"><img src={p.art} alt="" aria-hidden="true" loading="lazy" className="art h-full w-full scale-[1.2] object-cover transition-transform duration-700 group-hover:scale-[1.28]" /></Parallax>
+          <Parallax speed={0.05} className="h-full w-full"><img src={p.art} alt="" aria-hidden="true" loading="lazy" className={`${p.mark ? 'art scale-[1.2] object-cover group-hover:scale-[1.28]' : 'object-contain group-hover:scale-[1.03]'} h-full w-full transition-transform duration-700`} /></Parallax>
           <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-8xl text-white/45 md:text-[9rem]">{p.mark}</span>
         </div>
         <div className="mono flex justify-between border-t border-white/10 px-5 py-3 text-[10px] text-cream/45"><span>{p.category}</span><span>Project {String(i + 1).padStart(2, '0')}</span></div>
@@ -89,7 +89,7 @@ function Feature({ p, i }: { p: Project; i: number }) {
         <h3 className="mt-5 font-display text-4xl leading-[1.05] md:text-5xl">{p.title}</h3>
         <p className="mt-5 leading-relaxed text-cream/70">{p.description}</p>
         {p.tags.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{p.tags.map(t => <li key={t} className={tag}>{t}</li>)}</ul>}
-        {(p.github || p.live) && <p className="mt-7 flex gap-6 text-sm">{p.github && <a className="ulink" href={p.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}{p.live && <a className="ulink" href={p.live} target="_blank" rel="noopener noreferrer">Live demo <Arrow /></a>}</p>}
+        {(p.github || p.live) && <p className="mt-7 flex flex-wrap gap-3 text-sm">{p.live && <a className="pill pill-solid" href={p.live} target="_blank" rel="noopener noreferrer">Live demo <Arrow /></a>}{p.github && <a className="pill" href={p.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}</p>}
       </div>
     </article>
   )
@@ -100,7 +100,7 @@ function Card({ p, i }: { p: Project; i: number }) {
     <article className="group">
       <div className="relative overflow-hidden rounded-lg border border-white/10 bg-[#0c0c0c]">
         <div className="relative aspect-[16/10] overflow-hidden">
-          <img src={p.art} alt="" aria-hidden="true" loading="lazy" className="art h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={p.art} alt="" aria-hidden="true" loading="lazy" className={`${p.mark ? 'art object-cover' : 'object-contain'} h-full w-full transition-transform duration-700 group-hover:scale-105`} />
           <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-7xl text-white/45 md:text-8xl">{p.mark}</span>
         </div>
         <div className="mono flex justify-between border-t border-white/10 px-5 py-3 text-[10px] text-cream/45"><span>{p.category}</span><span aria-hidden="true" className="arr">↗</span></div>
@@ -109,7 +109,8 @@ function Card({ p, i }: { p: Project; i: number }) {
       <h3 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{p.title}</h3>
       <p className="mt-4 leading-relaxed text-cream/70">{p.description}</p>
       {p.tags.length > 0 && <ul className="mt-4 flex flex-wrap gap-2">{p.tags.map(t => <li key={t} className={tag}>{t}</li>)}</ul>}
-      {(p.github || p.live) && <p className="mt-5 flex gap-6 text-sm">{p.github && <a className="ulink" href={p.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}{p.live && <a className="ulink" href={p.live} target="_blank" rel="noopener noreferrer">Live demo <Arrow /></a>}</p>}
+      {p.status && <p className="mono mt-5 text-[11px] text-accent">{p.status}</p>}
+      {(p.github || p.live) && <p className="mt-5 flex flex-wrap gap-3 text-sm">{p.live && <a className="pill pill-solid" href={p.live} target="_blank" rel="noopener noreferrer">Live demo <Arrow /></a>}{p.github && <a className="pill" href={p.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}</p>}
     </article>
   )
 }
@@ -224,8 +225,58 @@ export default function App() {
           </div>
         </Section>
 
+        {/* PROJECTS */}
+        <Section id="projects" n="02" label="Projects" aside="Built. Tested. Shipped.">
+          <div className="mb-20 grid gap-8 md:grid-cols-12 md:items-end">
+            <BlurReveal className="md:col-span-8"><h2 className="font-display text-6xl leading-[0.98] md:text-8xl">Ideas are a start. <span className="italic">This is the work.</span></h2></BlurReveal>
+            <p className="max-w-xs text-sm leading-relaxed text-cream/60 md:col-span-4 md:justify-self-end">From a MERN dashboard to a multithreaded fraud engine. A few things I have built.</p>
+          </div>
+          <div className="space-y-24 md:space-y-32">
+            <Feature p={pA} i={0} />
+            <div className="grid gap-x-12 gap-y-20 md:grid-cols-2">{pRest.map((p, i) => <Card key={p.title} p={p} i={i + 1} />)}</div>
+          </div>
+          <p className="mt-20 flex flex-wrap gap-x-8 gap-y-3 text-sm"><a className="ulink" href={profile.github} target="_blank" rel="noopener noreferrer">All code on GitHub <Arrow /></a></p>
+        </Section>
+
+        {/* EXPERIENCE */}
+        <Section id="experience" n="03" label="Internships & experience" aside="Real teams. Real code.">
+          <ol>
+            {experience.map((x, i) => <li key={x.company} className="grid gap-8 border-b border-white/10 py-12 first:border-t md:grid-cols-12 md:gap-12">
+              <div className="md:col-span-5">
+                <p className="mono text-accent">{String(i + 1).padStart(2, '0')} / {x.period}</p>
+                {i === 0 && <span className="mono mt-4 inline-block rounded bg-accent px-2.5 py-1 text-[10px] text-black">Latest internship</span>}
+                <h3 className="mt-5 font-display text-4xl leading-[1.05] md:text-6xl">{x.company}</h3>
+                <p className="mt-3 text-cream/65">{x.role}{x.note && ` · ${x.note}`}</p>
+                <div className="group relative mt-8 w-full max-w-[320px] overflow-hidden rounded-lg border border-white/10 bg-[#0c0c0c]">
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <img src={x.art} alt="" aria-hidden="true" loading="lazy" className={`${x.mark ? 'art ' : ''}h-full w-full object-cover transition-transform duration-700 group-hover:scale-105`} />
+                    <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-5xl text-white/45">{x.mark}</span>
+                  </div>
+                  <div className="mono flex justify-between border-t border-white/10 px-4 py-2.5 text-[9px] text-cream/45"><span>Internship {String(i + 1).padStart(2, '0')}</span><span>{x.period.split(' – ')[0]}</span></div>
+                </div>
+              </div>
+              <div className="md:col-span-7">
+                <ul className="space-y-4">{x.points.map(p => <li key={p} className="flex gap-4 leading-relaxed text-cream/80"><span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-accent" />{p}</li>)}</ul>
+                <ul className="mt-7 flex flex-wrap gap-2">{x.tags.map(t => <li key={t} className={tag}>{t}</li>)}</ul>
+              </div>
+            </li>)}
+          </ol>
+        </Section>
+
+        {/* SKILLS */}
+        <Section id="skills" n="04" label="Technical skills" aside="Languages, frameworks and tools">
+          <div className="grid gap-16 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <h2 className="font-display text-6xl leading-[0.98] md:text-7xl">What I <span className="italic">work with.</span></h2>
+              <p className="mt-6 text-sm text-cream/55">Everything I use to take an idea from the database to the interface.</p>
+              <ol className="mt-12 space-y-5 border-t border-white/10 pt-8">{steps.map((s, i) => <li key={s} className="flex items-center gap-4 font-display text-2xl"><span className="mono grid h-7 w-7 place-items-center rounded-full border border-accent/60 text-[9px] text-accent">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+            </div>
+            <div className="md:col-span-8"><SkillList items={skills} /></div>
+          </div>
+        </Section>
+
         {/* EDUCATION */}
-        <Section id="education" n="02" label="Education" aside="Where it started">
+        <Section id="education" n="05" label="Education" aside="Where it started">
           <ol>
             {education.map(e => <li key={e.degree} className="grid gap-4 border-b border-white/10 py-10 first:border-t md:grid-cols-12 md:gap-10 md:py-12">
               <div className="md:col-span-3">
@@ -241,33 +292,8 @@ export default function App() {
           </ol>
         </Section>
 
-        {/* EXPERIENCE */}
-        <Section id="experience" n="03" label="Internships & experience" aside="Real teams. Real code.">
-          <ol>
-            {experience.map((x, i) => <li key={x.company} className="grid gap-8 border-b border-white/10 py-12 first:border-t md:grid-cols-12 md:gap-12">
-              <div className="md:col-span-5">
-                <p className="mono text-accent">{String(i + 1).padStart(2, '0')} / {x.period}</p>
-                {i === 0 && <span className="mono mt-4 inline-block rounded bg-accent px-2.5 py-1 text-[10px] text-black">Latest internship</span>}
-                <h3 className="mt-5 font-display text-4xl leading-[1.05] md:text-6xl">{x.company}</h3>
-                <p className="mt-3 text-cream/65">{x.role}{x.note && ` · ${x.note}`}</p>
-                <div className="group relative mt-8 w-full max-w-[320px] overflow-hidden rounded-lg border border-white/10 bg-[#0c0c0c]">
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <img src={x.art} alt="" aria-hidden="true" loading="lazy" className="art h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-5xl text-white/45">{x.mark}</span>
-                  </div>
-                  <div className="mono flex justify-between border-t border-white/10 px-4 py-2.5 text-[9px] text-cream/45"><span>Internship {String(i + 1).padStart(2, '0')}</span><span>{x.period.split(' – ')[0]}</span></div>
-                </div>
-              </div>
-              <div className="md:col-span-7">
-                <ul className="space-y-4">{x.points.map(p => <li key={p} className="flex gap-4 leading-relaxed text-cream/80"><span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-accent" />{p}</li>)}</ul>
-                <ul className="mt-7 flex flex-wrap gap-2">{x.tags.map(t => <li key={t} className={tag}>{t}</li>)}</ul>
-              </div>
-            </li>)}
-          </ol>
-        </Section>
-
         {/* NAIP */}
-        <Section id="naip" n="04" label="National Academic Immersion Program" aside="Two universities. Two programmes.">
+        <Section id="naip" n="06" label="National Academic Immersion Program" aside="Two universities. Two programmes.">
           <BlurReveal><h2 className="max-w-4xl font-display text-6xl leading-[0.98] md:text-8xl">National Academic Immersion <span className="italic">Program</span></h2></BlurReveal>
           <ol className="mt-16 grid gap-6 md:grid-cols-2">
             {naip.map((n, i) => <li key={n.university}>
@@ -284,31 +310,6 @@ export default function App() {
               </Spot>
             </li>)}
           </ol>
-        </Section>
-
-        {/* SKILLS */}
-        <Section id="skills" n="05" label="Technical skills" aside="Languages, frameworks and tools">
-          <div className="grid gap-16 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <h2 className="font-display text-6xl leading-[0.98] md:text-7xl">What I <span className="italic">work with.</span></h2>
-              <p className="mt-6 text-sm text-cream/55">Everything I use to take an idea from the database to the interface.</p>
-              <ol className="mt-12 space-y-5 border-t border-white/10 pt-8">{steps.map((s, i) => <li key={s} className="flex items-center gap-4 font-display text-2xl"><span className="mono grid h-7 w-7 place-items-center rounded-full border border-accent/60 text-[9px] text-accent">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
-            </div>
-            <div className="md:col-span-8"><SkillList items={skills} /></div>
-          </div>
-        </Section>
-
-        {/* PROJECTS */}
-        <Section id="projects" n="06" label="Projects" aside="Built. Tested. Shipped.">
-          <div className="mb-20 grid gap-8 md:grid-cols-12 md:items-end">
-            <BlurReveal className="md:col-span-8"><h2 className="font-display text-6xl leading-[0.98] md:text-8xl">Ideas are a start. <span className="italic">This is the work.</span></h2></BlurReveal>
-            <p className="max-w-xs text-sm leading-relaxed text-cream/60 md:col-span-4 md:justify-self-end">From a MERN dashboard to a multithreaded fraud engine. A few things I have built.</p>
-          </div>
-          <div className="space-y-24 md:space-y-32">
-            <Feature p={pA} i={0} />
-            <div className="grid gap-x-12 gap-y-20 md:grid-cols-2">{pRest.map((p, i) => <Card key={p.title} p={p} i={i + 1} />)}</div>
-          </div>
-          <p className="mt-20 flex flex-wrap gap-x-8 gap-y-3 text-sm"><a className="ulink" href={profile.github} target="_blank" rel="noopener noreferrer">All code on GitHub <Arrow /></a></p>
         </Section>
 
         {/* CERTIFICATES */}
