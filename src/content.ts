@@ -12,7 +12,7 @@ export const profile = {
   photo: '/abhishek.jpg',
 }
 export const intro = [
-  'I am a final-year B.Tech Computer Science Engineering student at MIT World Peace University, Pune, having first completed my diploma in Computer Science Engineering there. I build full-stack web applications with React, Node.js, Express.js, Django, MongoDB and PostgreSQL.',
+  "I'm a final-year B.Tech Computer Science Engineering student at MIT World Peace University, Pune, where I also completed my diploma in Computer Science Engineering. I build full-stack web applications using React, Node.js, Express.js, Django, MongoDB and PostgreSQL.",
   'I have completed two software development internships, at Salahkaar Consultants and TechPrimeLab, and two National Academic Immersion Programs: Cloud Computing at Bhartiya Skill Development University, Jaipur, and Machine Learning and Deep Learning at NIT Goa. Alongside AWS cloud and AI learning, I ranked in the top 10 percentile in Brainathon.',
 ]
 export interface Photo { src: string; alt: string }
