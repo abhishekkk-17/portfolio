@@ -37,7 +37,7 @@ export const about = [
   "I am Abhishek, a final-year Computer Science Engineering student at MIT World Peace University, Pune. I enjoy turning ideas into working software,",
   "My journey started at JSPM Blossom Public School, where I completed my 10th in 2020–21. I then chose a diploma in Computer Science Engineering at MIT-WPU, which gave me a practical grounding in programming, and I am now in the 4th year of my B.Tech at the same university, graduating in 2027.",
   "Alongside my studies I have completed two internships. At Salahkaar Consultants I built and maintained web applications with React and Django on a PostgreSQL database. At TechPrimeLab I developed a full-stack Project Management System on the MERN stack, designing the REST APIs, connecting MongoDB through Mongoose and building the dashboard, project modules and search.",
-  "I like practical problems.",
+  
   "I keep strengthening my fundamentals in DSA, OOP and DBMS, and I completed Java and DSA certifications through Infosys Springboard. I learn best by building real things, and I am looking for chances to keep growing through projects and teamwork.",
   "Away from the screen I play football, sing, dance, train at the gym, listen to music and create bike and lifestyle content. I like to think the discipline from these habits carries over into my work.",
 ]
