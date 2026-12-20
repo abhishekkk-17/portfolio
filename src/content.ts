@@ -12,7 +12,7 @@ export const profile = {
   photo: '/abhishek.jpg',
 }
 export const intro = [
-  "I'm a final-year B.Tech Computer Science Engineering student at MIT World Peace University, Pune, where I also completed my diploma in Computer Science Engineering. I build full-stack web applications using React, Node.js, Express.js, Django, MongoDB and PostgreSQL.",
+  "I'm a final-year B.Tech Computer Science Engineering student at MIT World Peace University, Pune, where I also completed my diploma in Computer Science Engineering.",
   'I have completed two software development internships, at Salahkaar Consultants and TechPrimeLab, and two National Academic Immersion Programs: Cloud Computing at Bhartiya Skill Development University, Jaipur, and Machine Learning and Deep Learning at NIT Goa. Alongside AWS cloud and AI learning, I ranked in the top 10 percentile in Brainathon.',
 ]
 export interface Photo { src: string; alt: string }
@@ -34,10 +34,10 @@ export const naip: Naip[] = [
     ] },
 ]
 export const about = [
-  "I am Abhishek, a final-year Computer Science Engineering student at MIT World Peace University, Pune. I enjoy turning ideas into working software, especially full-stack web applications where I get to work on everything from the database to the interface.",
+  "I am Abhishek, a final-year Computer Science Engineering student at MIT World Peace University, Pune. I enjoy turning ideas into working software,",
   "My journey started at JSPM Blossom Public School, where I completed my 10th in 2020–21. I then chose a diploma in Computer Science Engineering at MIT-WPU, which gave me a practical grounding in programming, and I am now in the 4th year of my B.Tech at the same university, graduating in 2027.",
   "Alongside my studies I have completed two internships. At Salahkaar Consultants I built and maintained web applications with React and Django on a PostgreSQL database. At TechPrimeLab I developed a full-stack Project Management System on the MERN stack, designing the REST APIs, connecting MongoDB through Mongoose and building the dashboard, project modules and search.",
-  "I like practical problems. My projects include an Online Voting System focused on security and transparency, and a computer-assisted learning system that supports children with disabilities through interactive educational activities.",
+  "I like practical problems.",
   "I keep strengthening my fundamentals in DSA, OOP and DBMS, and I completed Java and DSA certifications through Infosys Springboard. I learn best by building real things, and I am looking for chances to keep growing through projects and teamwork.",
   "Away from the screen I play football, sing, dance, train at the gym, listen to music and create bike and lifestyle content. I like to think the discipline from these habits carries over into my work.",
 ]
