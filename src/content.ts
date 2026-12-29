@@ -8,7 +8,7 @@ export const profile = {
   github: 'https://github.com/abhishekkk-17',
   headline: 'Building digital experiences through code and creativity.',
   intro: 'I am a final-year Computer Science Engineering student at MIT-WPU, Pune, building full-stack web applications with React, Node.js and Django.',
-  resume: '/Abhishek-Hule-Resume.pdf',
+  resume: '/Abhishek-Hule-CV-2027.pdf',
   photo: '/abhishek.jpg',
 }
 export const intro = [
