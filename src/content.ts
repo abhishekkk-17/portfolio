@@ -9,7 +9,7 @@ export const profile = {
   headline: 'Building digital experiences through code and creativity.',
   intro: 'I am a final-year Computer Science Engineering student at MIT-WPU, Pune, building full-stack web applications with React, Node.js and Django.',
   resume: '/Abhishek-Hule-CV-2027.pdf',
-  photo: '/abhishek.jpg',
+  photo: '/abhishek-2027.jpg',
 }
 export const intro = [
   "I'm a final-year B.Tech Computer Science Engineering student at MIT World Peace University, Pune, where I also completed my diploma in Computer Science Engineering. I build full-stack web applications using React, Node.js, Express.js, Django, MongoDB and PostgreSQL.",
